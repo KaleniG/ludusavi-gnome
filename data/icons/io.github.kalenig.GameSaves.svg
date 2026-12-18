@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62a0ea"/>
+      <stop offset="1" stop-color="#3584e4"/>
+    </linearGradient>
+  </defs>
+  <!-- cartridge depth -->
+  <path d="M24 20a8 8 0 0 1 8-8h52l20 20v76a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8z" fill="#1a5fb4" transform="translate(0 4)"/>
+  <!-- cartridge -->
+  <path d="M24 20a8 8 0 0 1 8-8h52l20 20v76a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8z" fill="url(#body)"/>
+  <!-- grip ridges -->
+  <g fill="#1c71d8">
+    <rect x="36" y="20" width="6" height="18" rx="3"/>
+    <rect x="48" y="20" width="6" height="18" rx="3"/>
+    <rect x="60" y="20" width="6" height="18" rx="3"/>
+    <rect x="72" y="20" width="6" height="18" rx="3"/>
+  </g>
+  <!-- label -->
+  <rect x="34" y="48" width="60" height="54" rx="6" fill="#f6f5f4"/>
+  <rect x="34" y="96" width="60" height="6" rx="3" fill="#deddda"/>
+  <!-- restore / backup arrow -->
+  <g fill="none" stroke="#3584e4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 75a13 13 0 1 1-4-9.4"/>
+    <path d="M74 58v8.5h-8.5"/>
+  </g>
+</svg>

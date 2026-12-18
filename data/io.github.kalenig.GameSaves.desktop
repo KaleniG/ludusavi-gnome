@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Game Saves
+GenericName=Game Save Backup
+Comment=Back up and restore your PC game saves
+Exec=ludusavi-gnome
+Icon=io.github.kalenig.GameSaves
+Terminal=false
+Categories=Game;Utility;Archiving;
+Keywords=ludusavi;backup;restore;save;savegame;steam;
+StartupNotify=true
