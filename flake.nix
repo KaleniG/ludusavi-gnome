@@ -1,7 +1,7 @@
 {
   description = "Game Saves: a GNOME front end for Ludusavi";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
   outputs = { self, nixpkgs }:
     let
@@ -17,6 +17,14 @@
       overlays.default = final: _prev: {
         ludusavi-gnome = final.callPackage ./package.nix { };
       };
+
+      # syntax errors, undefined names, unused imports
+      checks = forAll (pkgs: {
+        pyflakes = pkgs.runCommand "ludusavi-gnome-pyflakes" { nativeBuildInputs = [ pkgs.python3Packages.pyflakes ]; } ''
+          pyflakes ${./ludusavi_gnome}
+          touch $out
+        '';
+      });
 
       devShells = forAll (pkgs: {
         default = pkgs.mkShell {
