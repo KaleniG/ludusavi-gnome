@@ -44,3 +44,7 @@ Set `LUDUSAVI=/path/to/ludusavi` to use a different Ludusavi binary.
 
 After committing a change here, run `nix flake update ludusavi-gnome` in the
 system config and rebuild.
+
+## License
+
+MIT
