@@ -44,6 +44,13 @@ class Config:
         except FileNotFoundError:
             return {}
 
+    def snapshot(self):
+        """The whole config, to compare with a later one; None if it can't be read."""
+        try:
+            return self._load()
+        except (OSError, yaml.YAMLError):
+            return None
+
     def _save(self, data):
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
         tmp = self.path + ".tmp"

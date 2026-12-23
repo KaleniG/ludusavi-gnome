@@ -6,12 +6,13 @@ from .window import tilde
 
 
 class PreferencesDialog(Adw.PreferencesDialog):
-    """Edits ludusavi's config.yaml directly; the window rescans on close."""
+    """Edits ludusavi's config.yaml directly; the window rescans on close if it changed."""
 
     def __init__(self, window):
         super().__init__(search_enabled=False)
         self.window = window
         self.config = window.config
+        self._before = self.config.snapshot()
 
         page = Adw.PreferencesPage(title="General", icon_name="preferences-system-symbolic")
         self.add(page)
@@ -86,7 +87,13 @@ class PreferencesDialog(Adw.PreferencesDialog):
         row.connect("activated", self._open_config)
         group.add(row)
 
-        self.connect("closed", lambda *_: window.refresh())
+        self.connect("closed", self._on_closed)
+
+    def _on_closed(self, *_):
+        # compares the file, so changes made in Ludusavi's own window count too
+        after = self.config.snapshot()
+        if after is None or after != self._before:
+            self.window.refresh()
 
     def _fill_roots(self):
         for row in self.root_rows:
